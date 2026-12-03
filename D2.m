@@ -6,8 +6,8 @@ phi_h3 = (2/3)*pi;
 phi_ref = (-1/2)*pi;
 k_phi = 100;
 
-lowerbound = -100;
-upperbound = 100;
+lowerbound = -pi;
+upperbound = pi;
 
 small_test = 1e-4;
 answer = inf;
