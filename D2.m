@@ -51,10 +51,13 @@ D0=[(-d_PD + d_x), 0;
 
 
 K0=[K_PD , 0;
-    -mh*g*L23*sin(phi-phi_h3) + k_phi];
+    0 , -mh*g*L23*sin(phi-phi_h3) + k_phi];
 
 
 K0_np=[0,0;
     0,0];
 
-f_t   =   M0*q1_doubledot + D0*q1_dot + (K0 + K0_np)*q1 ;
+f_t=[0;
+    M_phi];
+
+f_t   ==   M0*q1_doubledot + D0*q1_dot + (K0 + K0_np)*q1 ;
