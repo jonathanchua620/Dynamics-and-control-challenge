@@ -1,3 +1,78 @@
+%2d)
+
+clear;clc;close all;
+
+
+sys="D2_f";
+load_system("D2_f.slx");
+set_param(sys,"StopTime","10");
+set_param(sys,"Solver","ode4");
+set_param(sys,"FixedStep","1e-3");
+
+results_D2 = sim("D2_f.slx");
+
+
+
+
+
+tout_D2=results_D2.tout;
+
+q_2d_D2 = squeeze(results_D2.q_D2);
+x_sim_D2 = q_2d_D2(1, :).';
+phi_sim_D2 = q_2d_D2(2, :).';
+
+
+
+
+
+
+system="D1_f";
+load_system("D1_f.slx");
+set_param(system,"StopTime","10");
+set_param(system,"Solver","ode4");
+set_param(system,"FixedStep","1e-3");
+
+results_D1 = sim("D1_f.slx");
+
+
+
+
+
+tout_D1=results_D1.tout;
+
+q_2d_D1 = squeeze(results_D1.q_D1);
+x_sim_D1 = q_2d_D1(1, :).';
+phi_sim_D1 = q_2d_D1(2, :).';
+
+
+
+
+figure
+plot(tout_D1, x_sim_D1,"b-", "LineWidth", 1.5,"DisplayName", "Simulink model D1");
+hold on
+plot(tout_D2, x_sim_D2,"r--", "LineWidth", 1, "DisplayName","Simulink model D2");
+xlabel("Time [s]");
+ylabel("x [m]");
+title("Carriage position vs. time");
+xlim([0 10]);
+ylim([0.285 0.616]);
+legend 
+
+
+figure
+plot(tout_D1, phi_sim_D1,"b-", "LineWidth", 1.5,"DisplayName", "Simulink model D1");
+hold on
+plot(tout_D2, phi_sim_D2,"r--", "LineWidth", 1, "DisplayName","Simulink model D2");
+xlabel("Time, [s]");
+ylabel("phi [rad]");
+title("Milling head angle vs. time");
+xlim([0 10]);
+ylim([-2.238 -0.418]);
+legend
+
+
+
+
 %Question 2.a)
 mh = 0.7;
 g = -9.81;
