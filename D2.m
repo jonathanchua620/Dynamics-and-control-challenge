@@ -75,7 +75,7 @@ legend
 
 %Question 2.a)
 mh = 0.7;
-g = -9.81;
+g = 9.81;
 L23 = 0.05;
 phi_h3 = (2/3)*pi;
 phi_ref = (-1/2)*pi;
@@ -107,22 +107,23 @@ fprintf('Phi in radians: %.3f\n',phi)
 %Question 2c)
 
 q0= [0.5 ;
-    -pi/2
-    ];
+    -1.574];
 
-q1=[x1;
-    phi1];
+syms x1(t) phi1(t)
 
-q1_dot= diff(q1);
-q1_doubledot=diff(q1_dot);
+q1=[x1(t);
+    phi1(t)];
+
+q1_dot= diff(q1,t);
+q1_doubledot=diff(q1,t,2);
 
 
 M0= [(mh+mc) , -mh*L23*sin(phi-phi_h3);
     -mh*L23*sin(phi-phi_h3) , Jh2];
 
 
-D0=[(-d_PD + d_x), 0;
-    0 , -d_phi];
+D0=[(d_PD + d_x), 0;
+    0 , d_phi];
 
 
 K0=[K_PD , 0;
