@@ -1,7 +1,7 @@
 % ---
 % 3a
 % ---
-
+clear;clc;close all;
 % Parameters
 mh = 0.7;
 mc = 2;
@@ -105,3 +105,39 @@ end
 
 
     
+%plots question 3d
+sys="D3_f";
+load_system("D3_f.slx");
+set_param(sys,"StopTime","3.8");
+set_param(sys,"Solver","ode4");
+set_param(sys,"FixedStep","1e-3");
+
+results_D3 = sim("D3_f.slx");
+
+
+
+
+
+tout_D3=results_D3.tout;
+
+q_2d_D3 = squeeze(results_D3.q_D3);
+x_sim_D3 = q_2d_D3(1, :);
+phi_sim_D3 = q_2d_D3(2, :);
+
+
+figure
+plot(tout_D3, x_sim_D3,"r", "DisplayName","Simulink model");
+xlabel("Time [s]")
+ylabel("x [m]")
+xlim([0 3.8]);
+ylim([0.489 0.511])
+legend 
+
+
+figure
+plot(tout_D3, phi_sim_D3,"r", "DisplayName","Simulink model");
+xlabel("Time [s]")
+ylabel("phi [rad]")
+xlim([0 3.8]);
+ylim([-2.24 -0.868])
+legend
