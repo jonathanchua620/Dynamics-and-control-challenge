@@ -141,3 +141,24 @@ ylabel("phi [rad]")
 xlim([0 3.8]);
 ylim([-2.24 -0.868])
 legend
+
+
+%D3 f and g)
+
+
+% m*q_ddot + d*q_dot + k*q = F
+%G(s) = 1/((m*s^2) + (d*s) + k)       General equation that we shd use
+
+
+
+X1_s=laplace(x_sim_D3);  %How to turn into a function w respect to t?
+
+phi1_s=laplace(phi_sim_D3);
+
+G1 = X1_s/laplace(M_phi);
+
+G2 = phi1_s/laplace(M_phi); 
+
+bode(G1);
+
+bode(G2);
