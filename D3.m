@@ -131,6 +131,7 @@ xlabel("Time [s]")
 ylabel("x [m]")
 xlim([0 3.8]);
 ylim([0.489 0.511])
+title("Carraige position (x [m]) vs time (t [s]) ")
 legend 
 
 
@@ -140,14 +141,39 @@ xlabel("Time [s]")
 ylabel("phi [rad]")
 xlim([0 3.8]);
 ylim([-2.24 -0.868])
+title("Milling head angle (phi [rad]) vs time (t [s]) ")
 legend
 
 
 %D3 f and g)
 
 
-% m*q_ddot + d*q_dot + k*q = F
-%G(s) = 1/((m*s^2) + (d*s) + k)       General equation that we shd use
+% M0*q1_ddot + D0*q1_dot + (k0 + k0_np)*q1 = f(t)
+
+
+
+M0= [(mh+mc) , -mh*L23*sin(phi_0-phi_h3);
+    -mh*L23*sin(phi_0-phi_h3) , Jh2];
+
+
+D0=[(dPD + dx), 0;
+    0 , d_phi];
+
+
+K0=[kPD , 0;
+    0, -mh*g*L23*sin(phi_0-phi_h3) + k_phi];
+
+
+K0_np=[0,0;
+    0,0];
+
+f_t=[0;
+    M_phi];
+
+
+% M0*s^2*q_1(s) + D0*s*q_1(s) + (K0 + K0_np)*q1(s) = f(s)
+
+%M0*s^2*M_phi(s)*G(s) + D0*s*M_phi(s)*G(s) + (K0 + K0_np)*M_phi
 
 
 
