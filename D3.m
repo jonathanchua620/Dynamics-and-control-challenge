@@ -3,14 +3,19 @@
 % ---
 clear;clc;close all;
 % Parameters
-mh = 0.7;
-mc = 2;
-g = 9.81;
-L23 = 0.05;
-phi_h3 = (2/3)*pi;
-k_phi = 100;
-k_PD = 380;
-Jh2 = 1.2;
+g=-9.81;
+L23=0.05;
+mh=0.7;
+mc=2;
+phi_h3=2*pi/3;
+xPDref=0.5;
+k_PD=380;
+k_phi=100;
+phi_ref=-pi/2;
+dPD=10;
+dx=0.5;
+d_phi=2;
+Jh2=1.2;
 
 % Equilibrium position
 x_eq = 0.5;
@@ -148,8 +153,15 @@ legend
 %D3 f and g)
 
 
+syms t x phi
+
 % M0*q1_ddot + D0*q1_dot + (k0 + k0_np)*q1 = f(t)
 
+
+x_0 = 0.5;
+phi_0 = -1.568; 
+
+M_phi = 30*sin(w2*t);
 
 
 M0= [(mh+mc) , -mh*L23*sin(phi_0-phi_h3);
@@ -163,15 +175,28 @@ D0=[(dPD + dx), 0;
 K0=[kPD , 0;
     0, -mh*g*L23*sin(phi_0-phi_h3) + k_phi];
 
-
 K0_np=[0,0;
     0,0];
 
 f_t=[0;
     M_phi];
 
+fs = laplace(f_t);
 
-% M0*s^2*q_1(s) + D0*s*q_1(s) + (K0 + K0_np)*q1(s) = f(s)
+Ms= laplace(M_phi);
+
+
+q_s = fs/(M0*s^2 + D0*s + (K0 + K0_np));
+
+Gs= q_s/Ms;
+
+
+
+%M0*s^2*laplace(q) + D0*s*laplace(q) + (K0 + K0_np)*laplace(q)=fs;
+
+%q_s = fs/(M0*s^2 + D0*s + (K0 + K0_np)) 
+
+
 
 %M0*s^2*M_phi(s)*G(s) + D0*s*M_phi(s)*G(s) + (K0 + K0_np)*M_phi*G(s) = f(s)
 
@@ -180,9 +205,7 @@ f_t=[0;
 %G(s) = f(s)/(M0*s^2*M_phi(s)+ D0*s*M_phi(s) + (K0 + K0_np)*M_phi) 
 
 
-X1_s=laplace(x_sim_D3);  %How to turn into a function w respect to t?
 
-phi1_s=laplace(phi_sim_D3);
 
 G1 = X1_s/laplace(M_phi);
 
@@ -191,3 +214,48 @@ G2 = phi1_s/laplace(M_phi);
 bode(G1);
 
 bode(G2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
