@@ -1,3 +1,6 @@
+dbclear all
+
+
 % ---
 % 3a
 % ---
@@ -153,13 +156,16 @@ legend
 %D3 f and g)
 
 
-syms t x phi
-
 % M0*q1_ddot + D0*q1_dot + (k0 + k0_np)*q1 = f(t)
 
 
 x_0 = 0.5;
 phi_0 = -1.568; 
+kPD=380;
+
+s=tf('s');
+
+syms f_t
 
 M_phi = 30*sin(w2*t);
 
@@ -214,48 +220,3 @@ G2 = phi1_s/laplace(M_phi);
 bode(G1);
 
 bode(G2);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
