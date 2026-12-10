@@ -173,8 +173,11 @@ f_t=[0;
 
 % M0*s^2*q_1(s) + D0*s*q_1(s) + (K0 + K0_np)*q1(s) = f(s)
 
-%M0*s^2*M_phi(s)*G(s) + D0*s*M_phi(s)*G(s) + (K0 + K0_np)*M_phi
+%M0*s^2*M_phi(s)*G(s) + D0*s*M_phi(s)*G(s) + (K0 + K0_np)*M_phi*G(s) = f(s)
 
+%G(s)*(M0*s^2*M_phi(s)+ D0*s*M_phi(s) + (K0 + K0_np)*M_phi) = f(s)
+
+%G(s) = f(s)/(M0*s^2*M_phi(s)+ D0*s*M_phi(s) + (K0 + K0_np)*M_phi) 
 
 
 X1_s=laplace(x_sim_D3);  %How to turn into a function w respect to t?
