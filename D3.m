@@ -225,3 +225,9 @@ b2 = bodeplot(G2);
 b2.XLabel.String = "Excitation frequency (\Omega)";
 b2.YLabel.String = {"Gain |G_2(j\Omega)|", "Phase \angleG_2(j\Omega)"};
 b2.Title.String = "Bode plot G_2";
+
+
+%3)g) 
+
+gain_G1_w2 = abs(freqresp(G1, w2))
+gain_G2_w2 = abs(freqresp(G2, w2))
