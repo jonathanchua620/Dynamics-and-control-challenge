@@ -165,7 +165,6 @@ kPD=380;
 
 s=tf('s');
 
-syms f_t
 
 M_phi = 30*sin(w2*t);
 
@@ -193,32 +192,20 @@ Ms= 30*w2/(s^2 + w2^2);
 fs = [0; 
     Ms];
 
+% Compute transfer function vector G(s) = [G1(s); G2(s)] directly
+Gs = inv(M0*s^2 + D0*s + K0) * [0; 1];
 
-q_s = (M0*s^2 + D0*s + K0)\fs;
+G1 = Gs(1);
+G2 = Gs(2);
 
-Gs= q_s/Ms;
+figure
+b1 = bodeplot(G1);
+b1.XLabel.String = "Excitation frequency (\Omega)";
+b1.YLabel.String = {"Gain |G_1(j\Omega)|", "Phase \angleG_1(j\Omega)"};
+b1.Title.String = "Bode plot G_1";
 
-
-
-%M0*s^2*laplace(q) + D0*s*laplace(q) + (K0 + K0_np)*laplace(q)=fs;
-
-%q_s = fs/(M0*s^2 + D0*s + (K0 + K0_np)) 
-
-
-
-%M0*s^2*M_phi(s)*G(s) + D0*s*M_phi(s)*G(s) + (K0 + K0_np)*M_phi*G(s) = f(s)
-
-%G(s)*(M0*s^2*M_phi(s)+ D0*s*M_phi(s) + (K0 + K0_np)*M_phi) = f(s)
-
-%G(s) = f(s)/(M0*s^2*M_phi(s)+ D0*s*M_phi(s) + (K0 + K0_np)*M_phi) 
-
-
-
-
-G1 = X1_s/laplace(M_phi);
-
-G2 = phi1_s/laplace(M_phi); 
-
-bode(G1);
-
-bode(G2);
+figure
+b2 = bodeplot(G2);
+b2.XLabel.String = "Excitation frequency (\Omega)";
+b2.YLabel.String = {"Gain |G_2(j\Omega)|", "Phase \angleG_2(j\Omega)"};
+b2.Title.String = "Bode plot G_2";
