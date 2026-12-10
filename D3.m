@@ -187,12 +187,14 @@ K0_np=[0,0;
 f_t=[0;
     M_phi];
 
-fs = laplace(f_t);
 
-Ms= laplace(M_phi);
+Ms= 30*w2/(s^2 + w2^2);
+
+fs = [0; 
+    Ms];
 
 
-q_s = fs/(M0*s^2 + D0*s + (K0 + K0_np));
+q_s = (M0*s^2 + D0*s + K0)\fs;
 
 Gs= q_s/Ms;
 
