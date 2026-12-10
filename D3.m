@@ -165,6 +165,8 @@ kPD=380;
 
 s=tf('s');
 
+syms t s 
+
 
 M_phi = 30*sin(w2*t);
 
@@ -186,17 +188,31 @@ K0_np=[0,0;
 f_t=[0;
     M_phi];
 
+fs = laplace(f_t, t , s);
 
-Ms= 30*w2/(s^2 + w2^2);
 
-fs = [0; 
-    Ms];
+Ms = laplace(M_phi, t, s);
 
-% Compute transfer function vector G(s) = [G1(s); G2(s)] directly
-Gs = inv(M0*s^2 + D0*s + K0) * [0; 1];
+q_s = (M0*s^2 + D0*s + K0)\fs;
 
-G1 = Gs(1);
-G2 = Gs(2);
+Gs= q_s/Ms;
+
+
+
+G1_sym = Gs(1);
+
+
+
+G2_sym = Gs(2); 
+
+% Convert symbolic expressions to MATLAB transfer function (tf) objects
+% (formatting)
+
+[num1, den1] = numden(G1_sym);
+G1 = tf(sym2poly(num1), sym2poly(den1));
+
+[num2, den2] = numden(G2_sym);
+G2 = tf(sym2poly(num2), sym2poly(den2));
 
 figure
 b1 = bodeplot(G1);
