@@ -1,3 +1,9 @@
+%4a)
+coefficients = [1, 5.6, 230, 560, 1.2*10^4];
+
+poles=roots(coefficients)
+
+
 %4b)
 s = tf("s");
 
