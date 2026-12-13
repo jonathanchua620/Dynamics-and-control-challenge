@@ -209,10 +209,10 @@ G2_sym = Gs(2);
 % (formatting)
 
 [num1, den1] = numden(G1_sym);
-G1 = tf(sym2poly(num1), sym2poly(den1));
+G1 = tf(sym2poly(num1), sym2poly(den1))
 
 [num2, den2] = numden(G2_sym);
-G2 = tf(sym2poly(num2), sym2poly(den2));
+G2 = tf(sym2poly(num2), sym2poly(den2))
 
 figure
 b1 = bodeplot(G1);
