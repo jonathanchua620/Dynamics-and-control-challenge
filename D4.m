@@ -4,56 +4,72 @@ clear;clc;close all;
 %4a)
 coefficients = [1, 5.6, 230, 560, 1.2*10^4];
 
-poles=roots(coefficients)
+poles = roots(coefficients)
 
 
 %4b)
 s = tf("s");
 
-G= (0.83*s^2 + 3.2*s + 120)/(s^4 + 5.6*s^3 + 230*s^2 + 560*s + 1.2*10^4);
+G = (0.83*s^2 + 3.2*s + 120)/(s^4 + 5.6*s^3 + 230*s^2 + 560*s + 1.2*10^4);
 
 impulseplot(G, 12);
 
 
 %4c) 
 
-P1=100;
-P2=300;
-P3=10000;
+P1 = 100;
+P2 = 300;
+P3 = 10000;
 
-C1=P1;
-C2=P2;
-C3=P3;
+C1 = P1;
+C2 = P2;
+C3 = P3;
 
-T1=(C1*G)/(1+(C1*G));
+T1 = (C1*G)/(1+(C1*G));
 
+P1_poles = pole(T1)
 
-P1=pole(T1)
+T2 = (C2*G)/(1+(C2*G));
 
-T2=(C2*G)/(1+(C2*G));
+P2_poles = pole(T2)
 
-P2=pole(T2)
+T3 = (C3*G)/(1+(C3*G));
 
-T3=(C3*G)/(1+(C3*G));
-
-P3=pole(T3)
+P3_poles = pole(T3)
 
 %4d)
 
-Step_response1 = step(T1,20);
+[Step_response1, t1] = step(T1,20);
+
+[Step_response2, t2] = step(T2,20);
+
+[Step_response3, t3] = step(T3,20);
 
 figure
-plot(Step_response1)
+plot(t1, Step_response1)
+hold on
+plot(t2, Step_response2)
+plot(t3, Step_response3)
+title("Step responses for different controllers")
+xlabel("Time (s)")
+ylabel("Milling head angle (rad)")
+legend("P1=100","P2=300","P3=10000")
+grid on
 
-Step_response2 = step(T2,20);
+% Final Values
+syms x
 
-figure
-plot(Step_response2)
+Final_value1 = limit((C1*(0.83*x^2 + 3.2*x + 120))/...
+    (x^4 + 5.6*x^3 + 230*x^2 + 560*x + 1.2*10^4 + ...
+    C1*(0.83*x^2 + 3.2*x + 120)), x, 0)
 
-Step_response3 = step(T3,20);
+Final_value2 = limit((C2*(0.83*x^2 + 3.2*x + 120))/...
+    (x^4 + 5.6*x^3 + 230*x^2 + 560*x + 1.2*10^4 + ...
+    C2*(0.83*x^2 + 3.2*x + 120)), x, 0)
 
-figure
-plot(Step_response3)
+Final_value3 = limit((C3*(0.83*x^2 + 3.2*x + 120))/...
+    (x^4 + 5.6*x^3 + 230*x^2 + 560*x + 1.2*10^4 + ...
+    C3*(0.83*x^2 + 3.2*x + 120)), x, 0)
 
 %4e)
 
@@ -79,13 +95,25 @@ ylim([-100,100])
 
 CS= 11*s + 230;
 
-
 TS= CS*G/(1+(CS*G));
-Step_response_TS = step(TS,2.9);
+[Step_response_TS, t_TS] = step(TS,2.9);
+[Step_response2, t2_4f] = step(T2,2.9);
 
 figure
-plot(Step_response_TS, "DisplayName", "T(s) when C(s) = 11s + 230")
+plot(t_TS, Step_response_TS, "DisplayName", "T(s) when C(s) = 11s + 230")
 hold on
-plot(Step_response2, "DisplayName", "T(s) when C(s) = P2")
+plot(t2_4f, Step_response2, "DisplayName", "T(s) when C(s) = P2")
+xlabel("Time (s)")
+ylabel("Milling head angle (rad)")
 title("Step response function of T(s) when C(s) = 11s + 230 compared with C(s) = P2")
+xlim([0,2.9])
 legend 
+grid on
+
+%4g)
+
+figure
+pzmap(TS, T2)
+title("Map of the poles and zeros of T(s) when C(s) = 11s + 230 compared with C(s) = P2")
+xlim([-6.2, -0.14])
+ylim([-20,20])
