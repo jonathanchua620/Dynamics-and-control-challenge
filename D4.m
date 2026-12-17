@@ -25,15 +25,16 @@ C1 = P1;
 C2 = P2;
 C3 = P3;
 
-T1 = (C1*G)/(1+(C1*G));
+T1 = minreal((C1*G)/(1+(C1*G)));
 
 P1_poles = pole(T1)
 
-T2 = (C2*G)/(1+(C2*G));
+
+T2 = minreal((C2*G)/(1+(C2*G)));
 
 P2_poles = pole(T2)
 
-T3 = (C3*G)/(1+(C3*G));
+T3 = minreal((C3*G)/(1+(C3*G)));
 
 P3_poles = pole(T3)
 
@@ -79,6 +80,7 @@ title("Map of the poles and zeros of T(s) when C(s) = P1")
 xlim([-2.8, 0.014])
 ylim([-100,100])
 
+
 figure
 pzmap(T2)
 title("Map of the poles and zeros of T(s) when C(s) = P2")
@@ -95,7 +97,7 @@ ylim([-100,100])
 
 CS= 11*s + 230;
 
-TS= CS*G/(1+(CS*G));
+TS= minreal(CS*G/(1+(CS*G)));
 [Step_response_TS, t_TS] = step(TS,2.9);
 [Step_response2, t2_4f] = step(T2,2.9);
 
@@ -119,4 +121,4 @@ pzmap(T2, "DisplayName", "T(s) when C(s) = P2")
 title("Map of the poles and zeros of T(s) when C(s) = 11s + 230 compared with C(s) = P2")
 xlim([-6.2, -0.14])
 ylim([-20,20])
-legend
+legend('Location', 'north')
