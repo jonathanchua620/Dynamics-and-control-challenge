@@ -113,7 +113,10 @@ grid on
 %4g)
 
 figure
-pzmap(TS, T2)
+pzmap(TS, "DisplayName", "T(s) when C(s) = 11s + 230")
+hold on
+pzmap(T2, "DisplayName", "T(s) when C(s) = P2")
 title("Map of the poles and zeros of T(s) when C(s) = 11s + 230 compared with C(s) = P2")
 xlim([-6.2, -0.14])
 ylim([-20,20])
+legend
