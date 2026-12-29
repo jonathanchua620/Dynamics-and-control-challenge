@@ -27,6 +27,7 @@ nyquist(L3)
 xlim([-2,0.2])
 ylim([-1,1])
 hold off
+title("Nyquist contour for open loop systems")
 legend
 
 % ----
@@ -39,37 +40,41 @@ L2_poles = pole(L2)
 L3_poles = pole(L3)
 
 % ----
-% 5.b)
+% 5.c)
 % ----
 
 % Bode Plot of L to find GM, PM, and wc
 figure
 margin(L1)
+title("Open loop bode plot for L_1(s)")
 figure
 margin(L2)
+title("Open loop bode plot for L_2(s)")
 figure
 margin(L3)
+title("Open loop bode plot for L_3(s)")
 
 % Finding MM
-S1 = 1/(1+L1);
-S2 = 1/(1+L2);
-S3 = 1/(1+L3);
+S1 = feedback(1, L1);
+S2 = feedback(1, L2);
+S3 = feedback(1, L3);
 
 figure
-bode(S1)
+bodemag(S1)
 hold on
-bode(S2)
-bode(S3)
+bodemag(S2)
+bodemag(S3)
 hold off
+title("Sensitivity magnitude |S(j\omega)|")
 legend
 
 % ----
 % 5.d)
 % ----
 
-T1 = L1/(1+L1);
-T2 = L2/(1+L2);
-T3 = L3/(1+L3);
+T1 = feedback(L1, 1);
+T2 = feedback(L2, 1);
+T3 = feedback(L3, 1);
 
 [Step_response1, t1] = step(T1,2.8);
 
@@ -85,7 +90,7 @@ plot(t3, Step_response3)
 hold off
 title("Closed loop step responses")
 xlabel("Time (s)")
-ylabel("Output (rad)")
+ylabel("Milling head angle (rad)")
 legend("C_1(s)","C_2(s)","C_3(s)")
 xlim([0, 2.8])
 grid on
@@ -100,9 +105,9 @@ L1_new = C1*G_new;
 L2_new = C2*G_new;
 L3_new = C3*G_new;
 
-T1_new = L1_new/(1+L1_new);
-T2_new = L2_new/(1+L2_new);
-T3_new = L3_new/(1+L3_new);
+T1_new = feedback(L1_new, 1);
+T2_new = feedback(L2_new, 1);
+T3_new = feedback(L3_new, 1);
 
 [Step_response1_new, t1_new] = step(T1_new,2.8);
 
@@ -118,7 +123,7 @@ plot(t3_new, Step_response3_new)
 hold off
 title("Closed loop step responses with 50% decrease in damping coefficient")
 xlabel("Time (s)")
-ylabel("Output (rad)")
+ylabel("Milling head angle (rad)")
 legend("C_1(s)","C_2(s)","C_3(s)")
 xlim([0, 2.8])
 grid on
@@ -134,6 +139,7 @@ hold on
 bode(L2)
 bode(L3)
 hold off
+title("Open loop bode plots")
 legend
 
 % Sensitivity
@@ -143,6 +149,7 @@ hold on
 bode(S2)
 bode(S3)
 hold off
+title("Sensitivity bode plots")
 legend
 
 % Closed loop system
@@ -152,4 +159,5 @@ hold on
 bode(T2)
 bode(T3)
 hold off
+title("Closed loop bode plots")
 legend
